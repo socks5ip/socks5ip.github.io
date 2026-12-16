@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>隐私说明 · IP地址查询（全网低价IP）</title>
+<style>
+body{max-width:720px;margin:40px auto;padding:0 20px;font:14px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#1e293b}
+h1{font-size:20px;margin:0 0 6px}
+h2{font-size:15px;margin:26px 0 6px}
+p,li{color:#334155}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.muted{color:#64748b;font-size:12.5px}
+</style>
+</head>
+<body>
+<h1>隐私说明</h1>
+<p class="muted">官方镜像页：本页与 <a href="https://socks5ip.com.cn/ext/ip-check-privacy.html">socks5ip.com.cn 隐私说明</a> 内容一致，供 Chrome 应用商店审核核验。</p>
+<p class="muted">适用：Edge / Chrome 扩展「IP地址查询 - 我的IP/归属地/运营商 | 全网低价IP」v1.6.0 ｜ 最后更新：2026-12-17</p>
+
+<h2>〇、一句话</h2>
+<p>这个扩展<strong>不收集、不上传、不存储</strong>你的任何个人数据。它只做一件事：查一次「你当前的出口 IP 是什么」，然后把结果显示给你看。</p>
+
+<h2>一、这个扩展做什么</h2>
+<p>点开后显示当前设备的<strong>出口 IP</strong>、归属地、ASN 与运营商，并在本地比较「浏览器时区 / 语言」与「IP 所在地区」是否自洽。全部为展示用途，<strong>不修改任何网页内容，不接管网络，不做代理转发</strong>。</p>
+<p>可选功能：在<strong>你自己开启</strong>后，网页右侧会出现一个蓝色小标签，点一下打开贴边小窗。该标签只负责「画一个按钮」，<strong>不读取页面内容</strong>（详见第五节）。</p>
+
+<h2>二、收集了什么</h2>
+<ul>
+  <li><strong>不收集、不上传</strong>你的浏览记录、网页内容、账号信息。</li>
+  <li><strong>不向本扩展的服务器发送任何个人数据</strong>：扩展只调用一个公开接口取回「你自己的出口 IP」，服务端仅按常规 Web 日志记录请求（与访问本站网页一致）。</li>
+  <li>检测结果只存在你本机的 <code>chrome.storage.local</code>，5 分钟后自动失效，可随时在扩展管理页清除。</li>
+</ul>
+
+<h2>三、会请求哪些域名</h2>
+<ul>
+  <li><code>socks5ip.com.cn</code> —— 取回当前出口 IP 与归属地（<code>/wp-json/ip-quality/v1/detect</code>）。v1.2 起归属地也由本站服务端代查，服务端只按 IP 缓存归属结果 12 小时，不保存请求与使用者之间的关联记录。</li>
+  <li><code>ipwho.is</code> —— 公开 IP 归属查询。仅当本站服务端查询失败时，才由浏览器直接向它查询，用于显示国家/城市/ASN。该请求会向对方传递被查询的 IP 字符串。</li>
+</ul>
+
+<h2>四、外链上的统计参数</h2>
+<p>扩展里的「更多工具」「官网」和底部按钮，在跳转到本站时会在网址后带上
+<code>utm_source=edge-ext</code> 之类的参数，用来统计「有多少访问来自这个扩展」。
+这些参数<strong>不含任何个人标识</strong>，也不写进你的浏览器存储。
+不想要被统计，跳转后把网址里 <code>?</code> 之后的部分删掉即可，页面内容完全相同。</p>
+
+<h2>五、网页右侧的悬浮按钮（可选，默认关闭）</h2>
+<ul>
+  <li><strong>默认不注入任何网页</strong>。安装后扩展只在你点开图标时工作，不碰其他网站一个字节。</li>
+  <li>你在扩展弹窗里点「钉住」并授权后，才会在网页右边缘画一个 32×96 像素的蓝色小标签；点它打开贴边小窗。</li>
+  <li>这个标签<strong>不读取、不修改、不上传页面内容</strong>，不拦截页面点击，也不记录、不上传你的键盘输入；标签以外的区域完全穿透给网页本身。</li>
+  <li>同一时间只画一个标签，页面刷新不会重复叠加。你可以在弹窗里再点一次关闭，标签会在已打开的页面上<strong>立即消失</strong>，也可以随时在浏览器「扩展详情 → 网站访问权限」里收回授权。</li>
+</ul>
+
+<h2>六、权限说明</h2>
+<ul>
+  <li><code>storage</code>：缓存最近一次检测结果，避免每次点开都重新请求；记住悬浮按钮开关状态。</li>
+  <li><code>scripting</code>：只在开启悬浮按钮时，把那个小标签注入网页。</li>
+  <li><code>contextMenus</code>：仅用于注册「用全网低价IP查这个 IP」右键菜单项。只有你在网页上选中 IP 并主动点该菜单时才触发查询，不读取页面内容、不记录选中文本。</li>
+  <li><code>host_permissions</code>：仅 <code>socks5ip.com.cn</code> 与 <code>ipwho.is</code> 两个查询域名。</li>
+  <li><code>optional_host_permissions</code>（<code>*://*/*</code>，即 http/https 网页）：<strong>选填、默认不申请</strong>，只有你主动开启悬浮按钮时才会弹出授权；关闭按钮或收回授权后即失效。不包含 <code>file://</code> 本地文件。</li>
+</ul>
+<p>未申请 <code>tabs</code>、<code>webRequest</code>、<code>proxy</code>、<code>cookies</code> 等任何可读取页面或接管网络的权限；也未申请 <code>*://*/*</code> 的常驻权限（只在授权期间生效）。</p>
+
+<h2>七、免责</h2>
+<p>归属地与 ASN 来自第三方公开库，可能滞后或不准确；「网络类型」按 ASN 粗判，仅作参考，不构成对任何线路质量的承诺。完整纯净度评分请使用网页版
+<a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">IP 综合检测</a>。</p>
+
+<h2>八、联系</h2>
+<p>全网低价IP · <a href="https://socks5ip.com.cn/" target="_blank" rel="noopener">https://socks5ip.com.cn</a></p>
+</body>
+</html>
