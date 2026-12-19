@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP地址查询浏览器扩展 - 我的IP/归属地/运营商/ASN | 全网低价IP</title>
+<meta name="description" content="全网低价IP 出品的免费浏览器扩展：点一下工具栏图标就能查本机 IP、归属地、ASN、运营商，识别住宅/机房 IP，检查时区与语言是否自洽；开了代理时分开显示本站出口与外网出口，支持右键查任意 IP，可钉在网页右侧常驻。">
+<link rel="canonical" href="https://socks5ip.com.cn/ip-check/">
+<meta property="og:title" content="IP地址查询浏览器扩展 - 全网低价IP">
+<meta property="og:description" content="免费查我的 IP、归属地、ASN 与运营商；识别机房 IP、对比时区与语言；分开显示直连出口与外网出口；支持右键查任意 IP。">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#1e293b;--muted:#64748b;--blue:#2563eb;--line:#e2e8f0;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.35;margin:0 0 8px}
+h2{font-size:18px;margin:30px 0 8px}
+h3{font-size:15px;margin:18px 0 4px}
+p,li{color:#334155}
+.lead{font-size:15.5px;color:#475569}
+.badges span{display:inline-block;background:#eaf2ff;color:#1d4ed8;border-radius:999px;padding:2px 10px;font-size:12.5px;margin:4px 6px 0 0}
+.btns{margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14.5px;background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #bfd3f8}
+.btn:hover{opacity:.92}
+table{border-collapse:collapse;width:100%;margin:10px 0 4px;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600;width:30%}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+a{color:var(--blue)}
+.muted{color:var(--muted);font-size:12.5px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:#1e293b}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "IP地址查询 - 我的IP/归属地/运营商 | 全网低价IP",
+  "alternateName": ["IP地址查询", "IP地址查询浏览器扩展", "本机IP归属地查询扩展"],
+  "applicationCategory": "BrowserApplication",
+  "applicationSubCategory": "Browser Extension",
+  "operatingSystem": "Chrome / Microsoft Edge（Chromium 102 及以上）",
+  "softwareVersion": "1.7.0",
+  "datePublished": "2026-12-20",
+  "url": "https://socks5ip.github.io/ip-check.html",
+  "installUrl": [
+    "https://chromewebstore.google.com/detail/fmnbafkaieddkecpmfknhnfhckhamkoc",
+    "https://microsoftedge.microsoft.com/addons/detail/pkblfnnoncmkkkieelnklhhcjjmnckkk"
+  ],
+  "downloadUrl": [
+    "https://chromewebstore.google.com/detail/fmnbafkaieddkecpmfknhnfhckhamkoc",
+    "https://microsoftedge.microsoft.com/addons/detail/pkblfnnoncmkkkieelnklhhcjjmnckkk"
+  ],
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+  "featureList": [
+    "一键查看当前出口 IP、归属地、ASN 与运营商",
+    "对比浏览器时区与 IP 时区、语言与 IP 地区是否自洽",
+    "按 ASN 判断机房/云厂商段还是运营商宽带",
+    "开了代理/分流时，分开显示本站出口与外网出口",
+    "在任意网页选中 IP 右键即可查询该 IP 的归属与风险标记",
+    "一键复制完整检测报告",
+    "可钉在网页右侧常驻小窗，切页不消失"
+  ],
+  "publisher": {"@type": "Organization", "name": "全网低价IP", "url": "https://socks5ip.com.cn/"},
+  "privacyPolicy": "https://socks5ip.github.io/ip-check-privacy.html",
+  "supportUrl": "https://socks5ip.github.io/ip-check-support.html",
+  "description": "免费浏览器扩展：点一下工具栏图标，直接看到当前出口 IP、归属地、ASN 与运营商，判断时区、语言是否与 IP 自洽；开了代理时分开显示本站出口与外网出口；支持右键查任意 IP 与复制完整报告。不代理、不改连接设置、不读网页内容。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "这个浏览器扩展是免费的吗？", "acceptedAnswer": {"@type": "Answer", "text": "免费。全网低价IP 出品的「IP地址查询 - 我的IP/归属地/运营商」在 Chrome 应用商店与 Microsoft Edge 加载项商店均可免费安装，不注册、不收费，也没有隐藏的付费功能。"}},
+    {"@type": "Question", "name": "开了代理以后，为什么扩展里会显示两个出口 IP？", "acceptedAnswer": {"@type": "Answer", "text": "国内域名直连、境外域名走代理的分流模式下，本站域名看到的出口（多为你的宽带直连出口）与境外站点看到的外网出口（代理出口）本来就不是同一个 IP。扩展把两条出口分行显示，就是为了不把两个出口混为一谈。"}},
+    {"@type": "Question", "name": "扩展会上传我的个人数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "扩展只把你的公网 IP 发到全网低价IP 的查询接口做归属地与出口对照解析，服务端不落库、不建立与使用者的关联；不读取网页内容、不记录浏览历史、不接管网络流量，没有 proxy、webRequest、cookies 权限。"}},
+    {"@type": "Question", "name": "支持哪些浏览器？", "acceptedAnswer": {"@type": "Answer", "text": "官方上架 Chrome 应用商店与 Microsoft Edge 加载项商店，两者同为 Chromium 内核、要求 102 及以上版本。Firefox 使用不同的扩展体系，需要单独移植，目前未上架 Firefox。"}},
+    {"@type": "Question", "name": "怎么查别人或供应商给的 IP？", "acceptedAnswer": {"@type": "Answer", "text": "在任意网页上选中一个 IPv4 地址，右键选择「用全网低价IP查这个IP」，会打开结果小窗显示该 IP 的归属地、ASN、运营商，以及是否机房段、公开的代理/VPN/Tor 标记与滥用评分。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>IP地址查询浏览器扩展（全网低价IP）</h1>
+<p class="lead">点一下浏览器工具栏图标，不用打开任何网页，就能看清这台设备的出口 IP、归属地、ASN 与运营商——并判断时区、语言是否与 IP 自洽。开了代理或分流时，把「本站看到的出口」与「外网出口」分开显示，不再一会儿美国一会儿天津。</p>
+<div class="badges"><span>免费</span><span>Chrome / Edge</span><span>不代理</span><span>不改设置</span><span>不读网页内容</span></div>
+<div class="btns">
+<a class="btn" href="https://chromewebstore.google.com/detail/fmnbafkaieddkecpmfknhnfhckhamkoc" target="_blank" rel="noopener">装到 Chrome ↗</a>
+<a class="btn ghost" href="https://microsoftedge.microsoft.com/addons/detail/pkblfnnoncmkkkieelnklhhcjjmnckkk" target="_blank" rel="noopener">装到 Edge ↗</a>
+<a class="btn ghost" href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">网页版完整检测 ↗</a>
+</div>
+<p class="muted">当前版本 v1.7.0 ｜ 更新日期 2026-12-20 ｜ 隐私说明：<a href="https://socks5ip.github.io/ip-check-privacy.html">ip-check-privacy.html</a> ｜ 帮助：<a href="https://socks5ip.github.io/ip-check-support.html">ip-check-support.html</a></p>
+</header>
+
+<h2>一屏看清的五个指标</h2>
+<table>
+<tr><th>指标</th><th>说明</th></tr>
+<tr><td>我的 IP</td><td>当前公网 IP 地址，一键复制</td></tr>
+<tr><td>归属地</td><td>国家/地区、省州、城市（国家名按中文显示）</td></tr>
+<tr><td>ASN 与运营商</td><td>例如 AS134420 China Telecom；内置云厂商/机房 ASN 表，命中即标「机房·店铺风控敏感」</td></tr>
+<tr><td>时区自洽</td><td>浏览器时区与 IP 所在时区不一致时直接标红，这是海外平台登录最常见的破绽之一</td></tr>
+<tr><td>语言与地区</td><td>浏览器语言地区与 IP 所在国家/地区不一致时给出参考提示</td></tr>
+</table>
+
+<h2>v1.7.0 新增能力</h2>
+<div class="card">
+<h3>两条出口分开看</h3>
+<p>开启代理/分流后，扩展会对照一次「浏览器访问境外站点的外网出口」。两者不同时，主结果下方会单独出现一行「外网出口」，注明经代理/分流。每次打开都会重新检测，出口 IP 变化时提示「出口已变」。</p>
+<h3>复制完整报告</h3>
+<p>一次复制 IP、归属地、ASN、运营商、时区、语言、网络类型、外网出口与结论，方便贴到工单或发给同事核对。</p>
+<h3>右键查任意 IP（v1.6.0 起）</h3>
+<p>在任意网页选中 IPv4 地址，右键「用全网低价IP查这个IP」，查看归属、ASN、机房/代理标记与公开滥用分。</p>
+<h3>网页右侧常驻小窗（可选，默认关闭）</h3>
+<p>点钉住并授权后，网页右侧常驻一个小窗，切标签、跳页面都不消失；「–」收成 32×96 小标签，「×」彻底关闭。默认不向任何网页注入内容。</p>
+</div>
+
+<h2>适合谁</h2>
+<p>跨境电商卖家、店群运营、指纹浏览器用户、需要频繁切换出口 IP 的运营与测试人员，以及任何想确认「我现在的 IP 到底在哪」的普通用户。跑店铺之前先看一眼出口是家宽还是机房，比事后申诉便宜得多。</p>
+
+<h2>权限与数据说明</h2>
+<ul>
+<li>权限：<code>storage</code>、<code>scripting</code>、<code>contextMenus</code>，以及两个查询域名 <code>socks5ip.com.cn</code> 与 <code>ipwho.is</code>；没有 <code>proxy</code>、<code>webRequest</code>、<code>cookies</code>。</li>
+<li>不修改代理设置、不转发流量、不读取网页内容、不记录浏览历史。</li>
+<li>完整说明见 <a href="https://socks5ip.github.io/ip-check-privacy.html">隐私说明</a>。</li>
+</ul>
+
+<h2>常见问题</h2>
+<details>
+<summary>开了代理以后，为什么扩展里显示两个 IP？</summary>
+<p>这是分流造成的事实：国内域名直连、境外域名走代理时，本站域名看到的是直连出口（例如天津移动），境外站点看到的是代理出口（例如美国）。扩展把两者分行显示，并标注来源；网页版 <a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">IP 综合检测</a> 与测速页采用同一口径。</p>
+</details>
+<details>
+<summary>扩展是免费的吗？</summary>
+<p>免费，不注册、不收费，没有隐藏付费功能。全网低价IP 另提供国内/海外 SOCKS5 与静态住宅 IP，扩展底部可直达专题页。</p>
+</details>
+<details>
+<summary>支持 Firefox、Safari 吗？</summary>
+<p>目前官方上架 Chrome 应用商店与 Microsoft Edge 加载项商店（Chromium 102 及以上）。Firefox 扩展体系不同，需要单独移植，暂未上架；Safari 需 macOS 开发打包，暂不支持。</p>
+</details>
+<details>
+<summary>怎么查一个指定的 IP？</summary>
+<p>在任意网页选中 IPv4 地址后右键「用全网低价IP查这个IP」；或者打开网页版 <a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">/ip-check/</a> 手动输入。</p>
+</details>
+
+<h2>更多免费工具</h2>
+<ul>
+<li><a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">IP 综合检测</a>：纯净度评分、风控值、DNS/WebRTC 泄漏等</li>
+<li><a href="https://socks5ip.com.cn/proxy-check/" target="_blank" rel="noopener">IP 线路可用检测</a></li>
+<li><a href="https://socks5ip.com.cn/speedtest/" target="_blank" rel="noopener">宽带 / 网络测速</a></li>
+<li><a href="https://socks5ip.com.cn/business-check/" target="_blank" rel="noopener">场景适配自测</a></li>
+<li><a href="https://socks5ip.com.cn/pinpai/" target="_blank" rel="noopener">24 家 IP 平台注册 / 价格 / 教程聚合</a></li>
+</ul>
+
+<footer>
+<p>全网低价IP · <a href="https://socks5ip.com.cn/" target="_blank" rel="noopener">socks5ip.com.cn</a> ｜ 本页为扩展官方介绍镜像页，主站页面请见 <a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">socks5ip.com.cn/ip-check/</a>。</p>
+<p>联系：邮箱 878989347@qq.com ｜ 微信 17720135827 ｜ QQ 群 1045307809 ｜ <a href="https://socks5ip.github.io/ip-check-support.html">帮助与支持</a></p>
+</footer>
+</div>
+</body>
+</html>
