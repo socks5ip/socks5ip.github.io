@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帮助与支持 - IP地址查询浏览器扩展 | 全网低价IP</title>
+<meta name="description" content="「IP地址查询 - 我的IP/归属地/运营商 | 全网低价IP」浏览器扩展的帮助与支持页面：安装方法、双出口说明、时区判定、右键查 IP、常驻小窗、权限说明、卸载与联系方式。">
+<link rel="canonical" href="https://socks5ip.com.cn/ip-check/">
+<style>
+:root{--ink:#1e293b;--muted:#64748b;--blue:#2563eb;--line:#e2e8f0;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:25px;margin:0 0 6px}
+h2{font-size:18px;margin:28px 0 6px}
+p,li{color:#334155}
+a{color:var(--blue)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;width:32%;font-weight:600}
+.muted{color:var(--muted);font-size:12.5px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>帮助与支持</h1>
+<p class="muted">适用：Chrome / Edge 扩展「IP地址查询 - 我的IP/归属地/运营商 | 全网低价IP」v1.7.0 ｜ 更新：2026-12-20</p>
+
+<h2>快速开始</h2>
+<ol>
+<li>在 <a href="https://chromewebstore.google.com/detail/fmnbafkaieddkecpmfknhnfhckhamkoc" target="_blank" rel="noopener">Chrome 应用商店</a> 或 <a href="https://microsoftedge.microsoft.com/addons/detail/pkblfnnoncmkkkieelnklhhcjjmnckkk" target="_blank" rel="noopener">Edge 加载项商店</a> 安装扩展。</li>
+<li>安装后点浏览器工具栏的扩展图标，弹窗会显示当前出口 IP、归属地、ASN、运营商，以及时区、语言、网络类型三项检查。</li>
+<li>点右上角刷新图标可随时重新检测；点 IP 旁的「复制」复制 IP，点「复制完整报告」复制整份结果。</li>
+</ol>
+
+<h2>常见问题</h2>
+<details>
+<summary>为什么开了代理以后，有的地方显示美国、有的显示天津？</summary>
+<p>这是两种「出口」的定义不同，不是数据出错：</p>
+<ul>
+<li><strong>直连出口</strong>：socks5ip.com.cn 是国内域名，如果你的代理规则把国内域名设为直连，本站服务器看到的就是你的宽带出口（例如天津移动）。扩展主结果与网页版 /ip-check/ 显示的是它。</li>
+<li><strong>外网出口</strong>：访问 ipwho.is 等境外域名时走的是你的代理，看到的是美国出口。测速页 /speedtest/ 与扩展 v1.7.0 的「外网出口」一行显示的是它。</li>
+</ul>
+<p>v1.7.0 起扩展会在两者不同时把「外网出口」单独列一行；测速页也改为在「当前IP」下加一行「代理出口」说明，避免混淆。如果你把代理切为全局模式，两条出口就会都显示同一个代理 IP。</p>
+</details>
+<details>
+<summary>时区 / 语言检查标红了怎么办？</summary>
+<p>时区标红说明浏览器时区与 IP 所在时区不一致（例如 IP 在美国、浏览器时区是 UTC+8），登录海外平台时容易触发二次验证。语言标「参考」说明浏览器语言地区与 IP 国家不一致。这两项只是按本地信息做的启发式提示，不改变你的系统设置。</p>
+</details>
+<details>
+<summary>怎么查一个别人给的 IP？</summary>
+<p>在任意网页上选中那个 IPv4 地址，右键选择「用全网低价IP查这个IP」，会弹出结果小窗，显示该 IP 的归属地、ASN、运营商、是否机房段、公开的代理/VPN/Tor 标记与滥用评分。也可以在网页版 <a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">/ip-check/</a> 手动输入查询。目前右键查询只支持 IPv4，域名请先解析为 IP。</p>
+</details>
+<details>
+<summary>网页右侧的常驻小窗怎么开、怎么关？</summary>
+<p>点扩展弹窗右上角的「钉住」图标，按提示允许访问网站后，网页右侧会出现常驻小窗；切标签、跳页面都不会消失。点「–」收成 32×96 小标签，点「×」彻底关闭，已打开页面上的小窗立即消失。也可以在浏览器「扩展详情 → 网站访问权限」里收回授权。该功能默认关闭，默认不向任何网页注入内容。</p>
+</details>
+<details>
+<summary>扩展需要哪些权限？会上传我的数据吗？</summary>
+<p>权限只有 storage（缓存结果）、scripting（仅用于可选的常驻小窗）、contextMenus（选中文字后的右键菜单），以及 socks5ip.com.cn 与 ipwho.is 两个查询域名。没有 proxy、webRequest、cookies，不修改代理设置、不转发流量、不读取网页内容、不记录浏览历史。查询时你的公网 IP 会发给查询接口做归属与出口对照，服务端不落库、不关联身份。详见 <a href="https://socks5ip.github.io/ip-check-privacy.html">隐私说明</a>。</p>
+</details>
+<details>
+<summary>支持 Firefox、Safari、360/搜狗/夸克等浏览器吗？</summary>
+<p>官方上架 Chrome 应用商店与 Microsoft Edge 加载项商店（Chromium 102 及以上）。Firefox 使用不同的扩展体系（WebExtensions），需要单独移植，目前未上架。国产 Chromium 内核浏览器（如 360、QQ、夸克等）若内核版本 ≥102 且允许安装 Chrome 商店扩展，通常可以安装使用，但未做官方适配与测试，不保证可用；Safari 需要 macOS 打包，暂不支持。手机浏览器不支持扩展。</p>
+</details>
+<details>
+<summary>为什么归属地/运营商有时与别家查询结果不同？</summary>
+<p>归属地与 ASN 来自第三方公开 IP 库，可能滞后或存在地区级差异；「网络类型」按 ASN 粗判（是否命中已知云厂商/机房段），判不出会写「未判定」，不会硬猜。更细的纯净度评分与风控值请用网页版 <a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">IP 综合检测</a>。</p>
+</details>
+<details>
+<summary>怎么卸载？ / 反馈问题？</summary>
+<p>卸载：在浏览器扩展管理页（Chrome 打开 chrome://extensions/，Edge 打开 edge://extensions/）找到「IP地址查询」点「移除」即可，本机缓存随之删除。反馈：发邮件到 878989347@qq.com，或加微信 17720135827，请附上浏览器版本、扩展版本（弹窗底部可见）与问题截图。</p>
+</details>
+
+<h2>联系与更多</h2>
+<table>
+<tr><th>邮箱</th><td>878989347@qq.com</td></tr>
+<tr><th>微信</th><td>17720135827</td></tr>
+<tr><th>QQ 群</th><td>1045307809</td></tr>
+<tr><th>官网</th><td><a href="https://socks5ip.com.cn/" target="_blank" rel="noopener">https://socks5ip.com.cn/</a></td></tr>
+<tr><th>扩展介绍</th><td><a href="https://socks5ip.github.io/ip-check.html">ip-check.html</a></td></tr>
+<tr><th>隐私说明</th><td><a href="https://socks5ip.github.io/ip-check-privacy.html">ip-check-privacy.html</a></td></tr>
+</table>
+
+<footer>
+<p>全网低价IP · 国内/海外 SOCKS5 与静态住宅 IP 资源聚合。本页为扩展帮助与支持镜像页，主站页面见 <a href="https://socks5ip.com.cn/ip-check/" target="_blank" rel="noopener">socks5ip.com.cn/ip-check/</a>。</p>
+</footer>
+</div>
+</body>
+</html>
