@@ -14,6 +14,7 @@
 - [awesome-proxy-providers](https://github.com/socks5ip/awesome-proxy-providers) — 服务商精选清单
 - [IP 网络知识库](https://github.com/socks5ip/ip-zhishi-base)
 - [住宅 IP 选型指南](https://github.com/socks5ip/residential-ip-guide-cn)
+- [ip-address-lookup-extension](https://github.com/socks5ip/ip-address-lookup-extension) — 浏览器扩展（Chrome / Edge）官方展示仓：功能、截图、权限与更新记录；安装入口见 [ip-check.html](https://socks5ip.github.io/ip-check.html)
 
 ## Related
 
